@@ -32,6 +32,8 @@ typedef struct {
 
     /** The channel hash - used as a hint for the decoder to limit which channels we consider */
     uint8_t channel;
+    uint64_t tx_time_ms; /* added */
+    uint32_t tx_time; /* added */
 } PacketHeader;
 
 /**
