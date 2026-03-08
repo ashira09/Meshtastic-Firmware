@@ -363,6 +363,8 @@ void RadioLibInterface::handleReceiveInterrupt()
             mp->hop_limit = h->flags & PACKET_FLAGS_HOP_MASK;
             mp->want_ack = !!(h->flags & PACKET_FLAGS_WANT_ACK_MASK);
             mp->via_mqtt = !!(h->flags & PACKET_FLAGS_VIA_MQTT_MASK);
+            mp->tx_time = h->tx_time;
+            mp->tx_time_ms = h->tx_time_ms;
 
             addReceiveMetadata(mp);
 
