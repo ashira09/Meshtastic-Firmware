@@ -10,6 +10,7 @@
 #include <assert.h>
 #include <pb_decode.h>
 #include <pb_encode.h>
+#include "RTC.h"
 
 #define RDEF(name, freq_start, freq_end, duty_cycle, spacing, power_limit, audio_permitted, frequency_switching, wide_lora)      \
     {                                                                                                                            \
@@ -312,7 +313,8 @@ void printPacket(const char *prefix, const meshtastic_MeshPacket *p)
 
 RadioInterface::RadioInterface()
 {
-    assert(sizeof(PacketHeader) == 16); // make sure the compiler did what we expected
+    LOG_DEBUG("[size: %i]", sizeof(PacketHeader));
+    assert(sizeof(PacketHeader) == 32); // make sure the compiler did what we expected
 }
 
 bool RadioInterface::reconfigure()
@@ -561,8 +563,10 @@ size_t RadioInterface::beginSending(meshtastic_MeshPacket *p)
         p->hop_limit = HOP_RELIABLE;
     }
     h->flags = p->hop_limit | (p->want_ack ? PACKET_FLAGS_WANT_ACK_MASK : 0) | (p->via_mqtt ? PACKET_FLAGS_VIA_MQTT_MASK : 0);
-
     // if the sender nodenum is zero, that means uninitialized
+    h->tx_time = getValidTime(RTCQualityFromNet);
+    h->tx_time_ms = getValidTimeMsec(RTCQualityFromNet);
+
     assert(h->from);
 
     memcpy(radiobuf + sizeof(PacketHeader), p->encrypted.bytes, p->encrypted.size);
