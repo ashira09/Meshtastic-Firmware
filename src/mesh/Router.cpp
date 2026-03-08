@@ -125,7 +125,14 @@ meshtastic_MeshPacket *Router::allocForSending()
     p->id = generatePacketId();
     p->rx_time =
         getValidTime(RTCQualityFromNet); // Just in case we process the packet locally - make sure it has a valid timestamp
-
+    p->tx_time =
+        getValidTime(RTCQualityFromNet);
+    p->tx_time_ms =
+        getValidTimeMsec(RTCQualityFromNet);
+    p->rx_time_ms =
+        getValidTimeMsec(RTCQualityFromNet);
+    p->actual_airtime = p->rx_time_ms - p->tx_time_ms;
+    p->theoretical_airtime = iface->getPacketTime(p);
     return p;
 }
 
@@ -438,7 +445,9 @@ void Router::handleReceived(meshtastic_MeshPacket *p, RxSource src)
 {
     // Also, we should set the time from the ISR and it should have msec level resolution
     p->rx_time = getValidTime(RTCQualityFromNet); // store the arrival timestamp for the phone
-
+    p->rx_time_ms = getValidTimeMsec(RTCQualityFromNet);
+    p->actual_airtime = p->rx_time_ms - p->tx_time_ms;
+    p->theoretical_airtime = iface->getPacketTime(p);
     // Take those raw bytes and convert them back into a well structured protobuf we can understand
     bool decoded = perhapsDecode(p);
     if (decoded) {
