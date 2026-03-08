@@ -31,8 +31,12 @@ bool perhapsSetRTC(RTCQuality q, struct tm &t);
 /// Return time since 1970 in secs.  While quality is RTCQualityNone we will be returning time based at zero
 uint32_t getTime();
 
+uint64_t getTimeMsec();
+
 /// Return time since 1970 in secs.  If quality is RTCQualityNone return zero
 uint32_t getValidTime(RTCQuality minQuality);
+
+uint64_t getValidTimeMsec(RTCQuality minQuality);
 
 void readFromRTC();
 

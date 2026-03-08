@@ -16,6 +16,7 @@ RTCQuality getRTCQuality()
 static uint32_t
     timeStartMsec; // Once we have a GPS lock, this is where we hold the initial msec clock that corresponds to that time
 static uint64_t zeroOffsetSecs; // GPS based time in secs since 1970 - only updated once on initial lock
+static uint64_t zeroOffsetMsecs;
 
 /**
  * Reads the current date and time from the RTC module and updates the system time.
@@ -82,6 +83,7 @@ void readFromRTC()
         uint32_t now = millis();
         LOG_DEBUG("Read RTC time as %ld\n", tv.tv_sec);
         timeStartMsec = now;
+        zeroOffsetMsecs = tv.tv_usec / 1000;
         zeroOffsetSecs = tv.tv_sec;
     }
 #endif
@@ -199,6 +201,11 @@ uint32_t getTime()
     return (((uint32_t)millis() - timeStartMsec) / 1000) + zeroOffsetSecs;
 }
 
+uint64_t getTimeMsec()
+{
+    return ((uint32_t)millis() - timeStartMsec) + zeroOffsetSecs * 1000ULL;
+}
+
 /**
  * Returns the current time from the RTC if the quality of the time is at least minQuality.
  *
@@ -208,4 +215,9 @@ uint32_t getTime()
 uint32_t getValidTime(RTCQuality minQuality)
 {
     return (currentQuality >= minQuality) ? getTime() : 0;
+}
+
+uint64_t getValidTimeMsec(RTCQuality minQuality)
+{
+    return (currentQuality >= minQuality) ? getTimeMsec() : 0;
 }
