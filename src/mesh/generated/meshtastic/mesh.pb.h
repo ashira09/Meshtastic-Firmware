@@ -593,6 +593,11 @@ typedef struct _meshtastic_MeshPacket {
     meshtastic_MeshPacket_Delayed delayed;
     /* Describes whether this packet passed via MQTT somewhere along the path it currently took. */
     bool via_mqtt;
+    uint64_t tx_time_ms; /* added */
+    uint64_t rx_time_ms; /* added */
+    uint32_t tx_time; /* added */
+    uint32_t actual_airtime; /* added */
+    uint32_t theoretical_airtime; /* added */
 } meshtastic_MeshPacket;
 
 /* The bluetooth to device link:
@@ -987,6 +992,7 @@ extern "C" {
 #define meshtastic_MeshPacket_rx_rssi_tag        12
 #define meshtastic_MeshPacket_delayed_tag        13
 #define meshtastic_MeshPacket_via_mqtt_tag       14
+#define meshtastic_MeshPacket_tx_time_tag        15
 #define meshtastic_NodeInfo_num_tag              1
 #define meshtastic_NodeInfo_user_tag             2
 #define meshtastic_NodeInfo_position_tag         3
@@ -1143,7 +1149,12 @@ X(a, STATIC,   SINGULAR, BOOL,     want_ack,         10) \
 X(a, STATIC,   SINGULAR, UENUM,    priority,         11) \
 X(a, STATIC,   SINGULAR, INT32,    rx_rssi,          12) \
 X(a, STATIC,   SINGULAR, UENUM,    delayed,          13) \
-X(a, STATIC,   SINGULAR, BOOL,     via_mqtt,         14)
+X(a, STATIC,   SINGULAR, BOOL,     via_mqtt,         14) \
+X(a, STATIC,   SINGULAR, FIXED64,  tx_time_ms,           15) \
+X(a, STATIC,   SINGULAR, FIXED64,  rx_time_ms,           16) \
+X(a, STATIC,   SINGULAR, FIXED32,  tx_time,           17) \
+X(a, STATIC,   SINGULAR, FIXED32,  actual_airtime,          18) \
+X(a, STATIC,   SINGULAR, FIXED32,  theoretical_airtime,           19)
 #define meshtastic_MeshPacket_CALLBACK NULL
 #define meshtastic_MeshPacket_DEFAULT NULL
 #define meshtastic_MeshPacket_payload_variant_decoded_MSGTYPE meshtastic_Data
