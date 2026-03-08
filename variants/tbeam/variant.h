@@ -38,7 +38,9 @@
 // Leave undefined to disable our PMU IRQ handler.  DO NOT ENABLE THIS because the pmuirq can cause sperious interrupts
 // and waking from light sleep
 // #define PMU_IRQ 35
-#define HAS_AXP192
+#define PMU_IRQ 35
+#define PIN_BUZZER 14
+#define HAS_AXP2101
 #define GPS_UBLOX
 #define GPS_RX_PIN 34
 #define GPS_TX_PIN 12
